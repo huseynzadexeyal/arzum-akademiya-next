@@ -1,0 +1,18 @@
+node_modules
+dist
+.next
+out
+next-env.d.ts
+.DS_Store
+*.local
+*.log
+.vscode/*
+!.vscode/extensions.json
+
+# Gizli/lokal fayllar (.env.production repoya GEDİR: orada yalnız açıq sayt ünvanı olur)
+.env
+.env.*.local
+
+# Claude-un köməkçi qovluğu və arxivlər (repoya getməsin)
+Claude outputs/
+*.zip

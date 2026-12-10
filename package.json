@@ -1,0 +1,39 @@
+{
+  "name": "arzum-akademiya",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Arzum Akademiya: Şəhid Vüsal Məmmədov adına Uşaq İnkişaf Akademiyasının saytı (Next.js)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "node scripts/csp.mjs",
+    "start": "npx serve@14 out",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "images": "node scripts/images.mjs",
+    "predev": "node scripts/images.mjs",
+    "prebuild": "node scripts/images.mjs && node scripts/checks.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "qrcode-generator": "^1.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@next/eslint-plugin-next": "^16.5.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "sharp": "^0.35.6",
+    "vitest": "^5.1.2"
+  }
+}

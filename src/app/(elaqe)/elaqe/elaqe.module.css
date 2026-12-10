@@ -1,0 +1,41 @@
+/* /elaqe/ — QR kodun açdığı səhifə: Instagram, WhatsApp, zəng. Yalnız HTML + CSS (JS lazım deyil). */
+.page {
+  min-height: 100dvh; display: grid; place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #0a2540;
+  background:
+    radial-gradient(ellipse 70% 40% at 15% 100%, #7cc65a 0 98%, transparent 100%),
+    radial-gradient(ellipse 70% 34% at 85% 100%, #6bb84a 0 98%, transparent 100%),
+    linear-gradient(180deg, #55c2ec 0%, #9fdcf5 55%, #d6f3fb 100%);
+}
+.card {
+  width: min(420px, 100%); padding: 28px 22px 24px; text-align: center; overflow: hidden; /* bayraq zolağı künclərə uyğun kəsilsin */
+  background: #fff; border-radius: 32px; box-shadow: 0 10px 0 #ffc83d, 0 24px 48px rgb(10 37 64 / 0.18);
+}
+.flag { display: flex; height: 6px; margin: -28px -22px 22px; border-radius: 32px 32px 0 0; overflow: hidden; }
+.flag > i { flex: 1; } .flag > i:nth-child(1) { background: #00b5e2; } .flag > i:nth-child(2) { background: #ef3340; } .flag > i:nth-child(3) { background: #509e2f; }
+.logo { width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 4px 14px rgb(0 0 0 / 0.15); }
+.card h1 { margin: 14px 0 4px; font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.01em; }
+.sub { margin: 0 0 22px; font-size: 0.95rem; line-height: 1.45; opacity: 0.75; }
+.ask { margin: 0 0 12px; font-weight: 700; }
+.btn {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin-top: 12px; padding: 12px 18px;
+  border-radius: 20px; color: #fff; text-decoration: none; text-align: left;
+  font-size: 1.1rem; font-weight: 800; transition: transform 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 4px solid #0a2540; outline-offset: 3px; }
+.btn svg { flex: none; width: 32px; height: 32px; }
+.btn small { display: block; font-size: 0.8rem; font-weight: 600; opacity: 0.9; }
+.ig { background: linear-gradient(45deg, #f9a825, #e1306c 45%, #833ab4); box-shadow: 0 5px 0 #6a2c8f; }
+.wa { background: #25d366; box-shadow: 0 5px 0 #179447; }
+.tel { background: #fff; color: #0a2540; border: 3px solid #0a2540; box-shadow: 0 5px 0 #0a2540; }
+.site { display: inline-block; margin-top: 22px; padding: 10px; color: #0a2540; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .page { background: linear-gradient(180deg, #0b1d2e, #10263b); color: #eaf7fc; }
+  .card { background: #12293b; color: #eaf7fc; box-shadow: 0 10px 0 #c9971c, 0 24px 48px rgb(0 0 0 / 0.4); }
+  .tel { background: #12293b; color: #eaf7fc; border-color: #eaf7fc; box-shadow: 0 5px 0 #eaf7fc; }
+  .site { color: #bfe7f5; }
+  .btn:focus-visible { outline-color: #eaf7fc; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }

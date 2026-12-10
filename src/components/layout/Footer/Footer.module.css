@@ -1,0 +1,48 @@
+.foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px 48px; flex-wrap: wrap;
+  padding: 40px var(--gutter); background: var(--navy); color: #cfe0ea;
+  content-visibility: auto; contain-intrinsic-size: auto 260px;
+}
+.info { display: grid; gap: 2px; }
+.addr { font-style: normal; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 10px; }
+
+/* Əlaqə düymələri: rəngli dairəvi ikon + mətn, hover-də ikon "rəqs edir" */
+.link {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 5px 18px 5px 5px;
+  border: 2px solid rgb(255 255 255 / 0.16); border-radius: 999px; background: rgb(255 255 255 / 0.06);
+  color: #fff; font-weight: 700; text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.ico {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; color: #fff;
+  transition: transform 0.35s cubic-bezier(.3,1.6,.5,1);
+}
+.tel .ico { background: #ef3340; box-shadow: 0 3px 0 #a3172a; }
+.ig .ico { background: radial-gradient(circle at 30% 110%, #fdf497 0 8%, #fd5949 40%, #d6249f 62%, #285aeb 100%); box-shadow: 0 3px 0 #7a1a6a; }
+.link:focus-visible { outline: 3px solid #ffc83d; outline-offset: 3px; }
+@media (hover: hover) {
+  .link:hover { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.35); transform: translateY(-2px); }
+  .tel:hover .ico { animation: ring 0.6s ease-in-out; }
+  .ig:hover .ico { transform: rotate(-12deg) scale(1.12); }
+}
+.link:active { transform: scale(0.97); }
+/* zəng ikonu silkələnir (telefon zəng çalır kimi) */
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-18deg); } 40% { transform: rotate(16deg); }
+  60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); }
+}
+@media (prefers-reduced-motion: reduce) { .link, .ico { transition: none; animation: none !important; } }
+
+.qrBox { display: flex; align-items: center; gap: 18px; }
+.qrText { display: grid; gap: 4px; max-width: 220px; }
+.qrText b { font-family: var(--display); font-size: 1.05rem; color: #fff; }
+.qrText span { font-size: 0.9rem; line-height: 1.4; opacity: 0.85; }
+
+@media (max-width: 800px) {
+  .foot { flex-direction: column; justify-content: center; gap: 24px; padding: 32px var(--gutter) 36px; text-align: center; font-size: 0.95rem; }
+  .links { justify-content: center; }
+  .qrBox { flex-direction: column; gap: 12px; }
+  .qrText { max-width: 260px; }
+}

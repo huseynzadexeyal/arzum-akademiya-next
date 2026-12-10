@@ -1,0 +1,18 @@
+.wrap { display: grid; justify-items: center; gap: 8px; }
+
+.qr {
+  position: relative; display: block; width: 168px; padding: 8px; border-radius: 22px;
+  background: #fff; box-shadow: 0 6px 0 var(--sun, #ffc83d);
+  transition: transform 0.25s cubic-bezier(.3,1.6,.5,1);
+}
+@media (hover: hover) { .qr:hover { transform: translateY(-4px) rotate(-2deg); } }
+.qr img { display: block; width: 100%; height: auto; }
+/* Ortadakı loqo: level H olduğu üçün kod yenə də oxunur */
+.qr .logo {
+  position: absolute; top: 50%; left: 50%; width: 22%; height: auto; transform: translate(-50%, -50%);
+  padding: 3px; border-radius: 50%; background: #fff;
+}
+
+.dl { font-size: 0.85rem; padding: 8px 6px; opacity: 0.85; }
+
+@media (max-width: 800px) { .qr { width: 140px; } }

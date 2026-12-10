@@ -1,0 +1,87 @@
+.lead { max-width: 640px; margin: -16px 0 36px; }
+
+.grid {
+  /* 6 nəfər: kompüterdə 3×2 (tək kart qalmasın) */
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  margin: 0; padding: 0; list-style: none;
+}
+
+.card {
+  --c: var(--blue);
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 4px solid var(--c); border-radius: 28px; background: #fff; color: #12304a; box-shadow: 0 8px 0 var(--c);
+  transition: transform 0.25s cubic-bezier(.3,1.6,.5,1), box-shadow 0.25s;
+}
+@media (hover: hover) {
+  .card:hover { transform: translateY(-6px); box-shadow: 0 14px 0 var(--c); }
+  .card:hover .photo .main { transform: scale(1.03); }
+}
+.photo:focus-visible { outline: 4px solid var(--heading); outline-offset: -8px; }
+.photo:disabled { cursor: default; }
+.card:active { transform: translateY(2px); box-shadow: 0 4px 0 var(--c); }
+:global([data-theme='dark']) .card { background: #1d2f25; color: #eaf2f8; }
+
+.red   { --c: #f0344b; }
+.green { --c: #3fae2a; }
+.blue  { --c: #00b5e2; }
+.sun   { --c: #ffc83d; }
+/* Rəhbər: qızılı çərçivə (yüngül parıltılı qradiyent) */
+.gold {
+  --c: #c9971c;
+  border-color: transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #f6d36b, #c9971c 35%, #fff1b8 50%, #b8860b 70%, #f2c94c) border-box;
+}
+:global([data-theme='dark']) .gold {
+  background:
+    linear-gradient(#1d2f25, #1d2f25) padding-box,
+    linear-gradient(135deg, #f6d36b, #c9971c 35%, #fff1b8 50%, #b8860b 70%, #f2c94c) border-box;
+}
+.gold .ribbon { background: linear-gradient(135deg, #e9b93a, #c9971c); color: #2b1d00; }
+
+/* Şəkil çərçivəsi: postlarla eyni nisbət (~11:12). Şəkil kəsilmir (contain). */
+.photo {
+  position: relative; display: block; width: 100%; aspect-ratio: 11 / 12; overflow: hidden;
+  padding: 0; border: 0; font: inherit; cursor: zoom-in;
+  background: color-mix(in srgb, var(--c) 25%, #fff);
+}
+/* Boş qalan kənarları şəklin bulanıq versiyası doldurur.
+   (Əvvəl CSS background idi — o, lazy deyil, səhifə açılan kimi 7 şəkil yüklənirdi.) */
+.photo .blur {
+  position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover;
+  filter: blur(18px) saturate(1.1); opacity: 0.85; pointer-events: none;
+}
+.photo .main {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  transition: transform 0.4s ease;
+}
+/* Şəkildə yazı olmayanlar üçün vəzifə lenti (aşağıdakı bulanıq zolaqda) */
+.ribbon {
+  position: absolute; left: 50%; bottom: 5%; z-index: 1; transform: translateX(-50%);
+  padding: 8px 22px; border-radius: 999px; white-space: nowrap;
+  background: var(--c); color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.05rem;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 70%, #000), 0 8px 18px rgb(0 0 0 / 0.18);
+}
+.sun .ribbon { color: #3a2a00; }
+.emoji { position: absolute; inset: 0; display: grid; place-items: center; font-size: 4rem; }
+
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+}
+@media (max-width: 800px) {
+  .grid { gap: 14px 10px; }
+  .card { border-width: 3px; border-radius: 18px; box-shadow: 0 5px 0 var(--c); }
+  .emoji { font-size: 3rem; }
+  .ribbon { bottom: 4%; max-width: 88%; padding: 4px 10px; font-size: 0.7rem; line-height: 1.2; text-align: center; white-space: normal; }
+}
+/* Telefonda toxunanda böyüdüyünü göstərən kiçik ikon */
+@media (hover: none) {
+  .photo:not(:disabled)::after {
+    content: '⤢'; position: absolute; top: 8px; right: 8px; z-index: 1;
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: rgb(255 255 255 / 0.9); color: #12304a; font-size: 1rem; font-weight: 700;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  }
+}

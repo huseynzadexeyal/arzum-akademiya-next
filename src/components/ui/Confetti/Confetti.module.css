@@ -1,0 +1,4 @@
+.bits { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.bit { position: absolute; width: 10px; height: 14px; border-radius: 3px; }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+.bit { animation: fly 1s ease-out forwards; }

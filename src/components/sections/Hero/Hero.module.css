@@ -1,0 +1,81 @@
+.hero {
+  /* --hero-bg = çəmənin alt rəngi (markiz qövsləri ilə eyni olmalıdır) */
+  --hero-bg: #3d8f2d;
+  --trees: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'%3E%3Crect x='148' y='100' width='14' height='88' rx='4' fill='%238a5a2b'/%3E%3Ccircle cx='155' cy='78' r='40' fill='%232f8f3a'/%3E%3Ccircle cx='130' cy='100' r='27' fill='%2338a344'/%3E%3Ccircle cx='182' cy='100' r='27' fill='%2338a344'/%3E%3Crect x='498' y='112' width='12' height='76' rx='4' fill='%238a5a2b'/%3E%3Ccircle cx='504' cy='94' r='32' fill='%2338a344'/%3E%3Ccircle cx='484' cy='110' r='21' fill='%232f8f3a'/%3E%3Ccircle cx='526' cy='110' r='21' fill='%232f8f3a'/%3E%3Crect x='838' y='96' width='16' height='92' rx='4' fill='%238a5a2b'/%3E%3Ccircle cx='846' cy='72' r='44' fill='%232f8f3a'/%3E%3Ccircle cx='816' cy='98' r='29' fill='%2338a344'/%3E%3Ccircle cx='878' cy='98' r='29' fill='%2338a344'/%3E%3Ccircle cx='330' cy='176' r='5' fill='%23fff'/%3E%3Ccircle cx='660' cy='180' r='5' fill='%23ffd23f'/%3E%3Ccircle cx='1010' cy='176' r='5' fill='%23ff8fa3'/%3E%3Ccircle cx='1120' cy='182' r='5' fill='%23fff'/%3E%3C/svg%3E");
+  position: relative; z-index: 2;
+  overflow-x: clip;
+  display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 3vw;
+  padding: 7vh var(--gutter) 14vh;
+  color: var(--navy);
+  /* Günəşli yaşıllıq park: ağaclar, çəmən, təpələr, bulud, səma (günəş: Sun.jsx) */
+  background:
+    var(--trees) left bottom / auto 26% repeat-x,
+    linear-gradient(180deg, #4fa83a, #3d8f2d) left bottom / 100% 13% no-repeat,
+    radial-gradient(ellipse 60% 100% at 16% 100%, #7cc65a 0 98%, transparent 100%) left bottom / 100% 44% no-repeat,
+    radial-gradient(ellipse 65% 90% at 80% 100%, #6bb84a 0 98%, transparent 100%) left bottom / 100% 40% no-repeat,
+    radial-gradient(ellipse 45% 60% at 46% 100%, #8fd36c 0 98%, transparent 100%) left bottom / 100% 36% no-repeat,
+    radial-gradient(ellipse 7% 3.2% at 30% 20%, #fffffff0 0 70%, transparent 100%),
+    radial-gradient(ellipse 9% 3.6% at 72% 30%, #ffffffe0 0 70%, transparent 100%),
+    linear-gradient(180deg, #55c2ec 0%, #9fdcf5 50%, #d6f3fb 100%);
+}
+
+/* Markiz (awning): hero-nun alt kənarı səhifəyə sallanan yarımdairələrlə bitir */
+.hero::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 26px; pointer-events: none;
+  background: radial-gradient(circle at 50% 0, var(--hero-bg) 0 24px, transparent 25px) 0 0 / 52px 26px repeat-x;
+}
+
+.content { position: relative; z-index: 1; }
+.kicker { margin-bottom: 14px; font-weight: 700; }
+.title { margin-bottom: 22px; font-size: clamp(1.9rem, 4.1vw, 3.3rem); font-weight: 700; color: var(--navy); }
+.wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; }
+.wm span { display: inline-block; animation: wordUp 0.75s cubic-bezier(.3, 1.45, .5, 1) both; animation-delay: calc(0.1s + var(--i) * 0.12s); }
+/* Dil dəyişəndə başlıq animasiyası təkrar oynamasın */
+:global(.lang-switch) .wm span { animation: none; }
+@keyframes wordUp { from { transform: translateY(110%) rotate(6deg); } to { transform: none; } }
+
+/* ---- qaranlıq rejim: ulduzlu gecə səması ---- */
+:global([data-theme='dark']) .hero { --hero-bg: #12273a; background: linear-gradient(#08121e, #12273a); color: #eaf7fc; }
+:global([data-theme='dark']) .title { color: #eaf7fc; }
+:global([data-theme='dark']) .hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 6% 10%, #fff, #0000), radial-gradient(2px 2px at 14% 34%, #fff, #0000),
+    radial-gradient(2px 2px at 22% 8%, #fff, #0000), radial-gradient(2px 2px at 31% 22%, #fff, #0000),
+    radial-gradient(2px 2px at 38% 6%, #fff, #0000), radial-gradient(2px 2px at 47% 30%, #fff, #0000),
+    radial-gradient(2px 2px at 55% 12%, #fff, #0000), radial-gradient(2px 2px at 63% 26%, #fff, #0000),
+    radial-gradient(2px 2px at 71% 8%, #fff, #0000), radial-gradient(2px 2px at 78% 36%, #fff, #0000),
+    radial-gradient(2px 2px at 86% 14%, #fff, #0000), radial-gradient(2px 2px at 93% 28%, #fff, #0000),
+    radial-gradient(2px 2px at 9% 58%, #fff, #0000), radial-gradient(2px 2px at 27% 66%, #fff, #0000),
+    radial-gradient(2px 2px at 49% 70%, #fff, #0000), radial-gradient(2px 2px at 67% 62%, #fff, #0000),
+    radial-gradient(2px 2px at 88% 54%, #fff, #0000), radial-gradient(2px 2px at 96% 74%, #fff, #0000);
+  will-change: opacity; animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.3; } to { opacity: 1; } }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: minmax(0, 1fr) auto; gap: 20px 6px; padding-top: 22px; padding-bottom: 64px; }
+  .content { grid-column: 1 / -1; }
+  /* kicker günəşin/ayın yanında qalır, başlıq onun altından başlayır */
+  .kicker { min-height: 70px; margin-bottom: 4px; padding-right: 100px; font-size: 0.95rem; }
+  .title { margin-bottom: 16px; font-size: clamp(1.85rem, 8.4vw, 2.5rem); line-height: 1.14; }
+  .cta { display: grid; gap: 10px; margin-top: 6px; }
+  .cta > a { width: 100%; margin: 0; min-height: 52px; }
+  .hero { background-size: auto 20%, 100% 11%, 100% 36%, 100% 32%, 100% 28%, auto, auto, auto; }
+  /* mobil: bulud piksel ölçülü (hündür bölmədə dağılmasın) */
+  .hero {
+    background-image:
+      var(--trees),
+      linear-gradient(180deg, #4fa83a, #3d8f2d),
+      radial-gradient(ellipse 60% 100% at 16% 100%, #7cc65a 0 98%, transparent 100%),
+      radial-gradient(ellipse 65% 90% at 80% 100%, #6bb84a 0 98%, transparent 100%),
+      radial-gradient(ellipse 45% 60% at 46% 100%, #8fd36c 0 98%, transparent 100%),
+      radial-gradient(ellipse 46px 14px at 34% 24px, #fffffff0 0 60%, transparent 100%),
+      radial-gradient(ellipse 56px 16px at 90% 150px, #ffffffe0 0 60%, transparent 100%),
+      linear-gradient(180deg, #55c2ec 0%, #9fdcf5 50%, #d6f3fb 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global([data-theme='dark']) .hero::before { animation: none; }
+  .wm span { animation: none; }
+}

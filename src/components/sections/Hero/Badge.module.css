@@ -1,0 +1,11 @@
+.badge { position: absolute; z-index: 1; right: var(--gutter); bottom: 8vh; width: 150px; }
+.ring { transform-origin: 60px 60px; animation: spin 24s linear infinite; }
+.bt { fill: #0a2540; }
+:global([data-theme='dark']) .bt { fill: #bfe7f5; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Mobil: möhür absolute deyil, yolun sağında durur (hero daha qısa olur) */
+@media (max-width: 800px) {
+  .badge { position: static; order: 3; grid-column: 2; align-self: end; width: min(124px, 33vw); margin: 0 -4px -8px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ring { animation: none; } }

@@ -1,0 +1,43 @@
+.sec {
+  padding: clamp(64px, 11vh, 120px) var(--gutter);
+  background: var(--bg, transparent);
+  color: var(--fg, inherit);
+}
+
+.staff   { --bg: #e8f4e0; }
+.theatre { --bg: #f1e9ff; }
+.gallery {
+  --bg: #fbf7f0;
+  --dot: 0.55;
+  /* Rəngli konfeti nöqtələri (bayraq rəngləri + sarı): bayram albomu hissi */
+  background-image:
+    radial-gradient(circle, rgb(0 181 226 / var(--dot)) 0 3px, transparent 3.5px),
+    radial-gradient(circle, rgb(220 42 62 / var(--dot)) 0 2.5px, transparent 3px),
+    radial-gradient(circle, rgb(63 143 43 / var(--dot)) 0 3px, transparent 3.5px),
+    radial-gradient(circle, rgb(255 200 61 / calc(var(--dot) + 0.25)) 0 3.5px, transparent 4px);
+  background-size: 140px 140px, 180px 180px, 160px 160px, 200px 200px;
+  background-position: 12px 20px, 90px 70px, 40px 110px, 130px 30px;
+}
+.find    { --bg: #d9f2fa; }
+.cta     { --bg: var(--red); --fg: #fff; --title: #fff; --bar: #fff; }
+
+:global([data-theme='dark']) .staff   { --bg: #12241a; }
+:global([data-theme='dark']) .theatre { --bg: #1b1530; }
+:global([data-theme='dark']) .gallery { --bg: #1a1712; --dot: 0.35; }
+:global([data-theme='dark']) .find    { --bg: #0e2636; }
+:global([data-theme='dark']) .cta     { --bg: #7d1623; }
+
+.title {
+  margin-bottom: 36px;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 700;
+  color: var(--title, var(--heading));
+}
+.title::after {
+  content: ''; display: block; width: 84px; height: 8px; margin-top: 16px; border-radius: 8px;
+  background: var(--bar, linear-gradient(90deg, var(--blue) 33%, var(--red) 33% 66%, var(--green) 66%));
+}
+
+@media (max-width: 800px) {
+  .sec { padding-top: 56px; padding-bottom: 56px; }
+  .title { margin-bottom: 26px; }
+}
