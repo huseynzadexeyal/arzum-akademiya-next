@@ -24,7 +24,8 @@ Valideyn razılığı olmadan uşaq şəkli və adı yerləşdirməyin.
 Yalnız şəkil olan albomlar saytda görünür. Şəkilləri əvvəlcədən 1600 px eninə və WebP formatına salın, videolar 20 MB-dan az olsun.
 
 ## 5. Vercel-ə yerləşdirmə
-Layihədə `vercel.json` hazırdır (Next.js aşkarlanır, `out/` qovluğu, təhlükəsizlik və keş başlıqları daxildir).
+Layihədə `vercel.json` hazırdır: sayt **statik** kimi yayımlanır (`framework: null`, `out/` qovluğu), təhlükəsizlik və keş başlıqları daxildir.
+**Vacib:** `vercel.json`-da `framework`-ü `nextjs` etməyin. Statik export (`output: 'export'`) ilə Vercel-in Next.js builder-i `NEXT_NO_ROUTES_MANIFEST` xətası verir.
 1. Layihəni GitHub-a yükləyin (əvvəl bir dəfə `npm install` işlədib yenilənmiş `package-lock.json`-u da commit edin).
 2. vercel.com → Add New → Project → GitHub repozitoriyasını seçin → Deploy. Başqa ayar lazım deyil.
 3. Domen alınana qədər Vercel `layihə.vercel.app` ünvanı verir. `NEXT_PUBLIC_SITE_URL`-i hələ **yazmayın**: səhv canonical Google üçün zərərlidir. Sayt bu halda canonical və sitemap olmadan işləyir.
