@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useApp } from '@/context/AppContext'
 import { contact, telHref } from '@/data/contact'
 import { NAV_LINKS, LANGS, SECTION, SPY_ALIAS } from '@/data/nav'
+import Link from 'next/link'
 import { PATHS } from '@/lib/site'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
 import Button from '@/components/ui/Button'
@@ -12,17 +13,6 @@ import styles from './Nav.module.css'
 // Düymə rejimləri dövrə vurur: avtomatik → işıqlı → qaranlıq
 const NEXT_MODE = { auto: 'light', light: 'dark', dark: 'auto' }
 const MODE_ICON = { auto: '🌗', light: '☀', dark: '☾' }
-
-// Ekranın yuxarısındakı bölməni və ona nisbətən mövqeyi yadda saxlayır (dil dəyişmədən əvvəl)
-function saveSpot() {
-  try {
-    const sections = document.querySelectorAll('main section[id]')
-    let pick = null
-    for (const s of sections) { if (s.getBoundingClientRect().top <= 1) pick = s; else break }
-    if (!pick) return // səhifənin ən yuxarısındayıq — bərpaya ehtiyac yoxdur
-    sessionStorage.setItem('arzumSpot', JSON.stringify({ id: pick.id, top: pick.getBoundingClientRect().top, t: Date.now() }))
-  } catch { /* sessionStorage bağlıdırsa adi keçid */ }
-}
 
 export default function Nav() {
   const { t, lang, mode, setMode } = useApp()
@@ -71,15 +61,14 @@ export default function Nav() {
 
       <div className={styles.tools}>
         <div className={styles.langs} role="group" aria-label={t.langLabel}>
-          {/* Hər dil ayrıca səhifədir (/ və /ru/). Keçəndə olduğun yer yadda saxlanılır (public/theme-init.js bərpa edir) */}
+          {/* Dil keçidi client-side gedir (next/link): səhifə yenidən yüklənmir, scroll={false} ilə olduğun yerdə qalırsan */}
           {LANGS.map((l) => (
-            <a
-              key={l} className={styles.chip} href={PATHS[l]} hrefLang={l} lang={l}
+            <Link
+              key={l} className={styles.chip} href={PATHS[l]} hrefLang={l} lang={l} scroll={false}
               aria-current={lang === l ? 'page' : undefined}
-              onClick={() => { if (lang !== l) saveSpot() }}
             >
               {l.toUpperCase()}
-            </a>
+            </Link>
           ))}
         </div>
         <button className={styles.chip} aria-label={`${t.theme}: ${t.modes[mode]}`} title={t.modes[mode]} onClick={() => setMode(NEXT_MODE[mode])}>

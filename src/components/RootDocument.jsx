@@ -9,7 +9,6 @@ const PRELOAD = {
 }
 
 const OTHER = { az: 'ru', ru: 'az' }
-const PAGE = { az: '/', ru: '/ru/' }
 
 export default function RootDocument({ lang, children }) {
   return (
@@ -18,8 +17,8 @@ export default function RootDocument({ lang, children }) {
         {PRELOAD[lang].map((f) => (
           <link key={f} rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="" />
         ))}
-        {/* Digər dilin səhifəsi və şriftləri boş vaxtda öncədən yüklənir: dil dəyişmək ani olsun */}
-        <link rel="prefetch" href={PAGE[OTHER[lang]]} />
+        {/* Digər dilin şriftləri boş vaxtda öncədən yüklənir: dil dəyişəndə mətn "sıçramasın".
+            (Səhifənin özünü next/link əvvəlcədən yükləyir.) */}
         {PRELOAD[OTHER[lang]].filter((f) => !PRELOAD[lang].includes(f)).map((f) => (
           <link key={f} rel="prefetch" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="" />
         ))}

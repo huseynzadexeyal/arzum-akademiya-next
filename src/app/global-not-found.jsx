@@ -21,6 +21,7 @@ export default function GlobalNotFound() {
             {/* Başqa kök layout-a keçid: tam səhifə yüklənməlidir, ona görə <Link> yox, adi <a> */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a className={styles.btn} href="/">Ana səhifə</a>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a className={`${styles.btn} ${styles.ghost}`} href="/ru/" lang="ru">На главную</a>
           </div>
           <p className={styles.call}>Sual üçün: <a href={telHref}>{contact.phone}</a></p>

@@ -40,49 +40,21 @@
   document.addEventListener('DOMContentLoaded', function () {
     var splash = document.getElementById('splash')
     if (!splash) return
+    var root = document.documentElement
+    // "Yükləndi" işarəsi <html>-də saxlanılır: React onu idarə etmir, dil keçidində loading təkrar çıxmır
+    var finish = function () { window.__arzumLoaded = true; root.setAttribute('data-loaded', '') }
     var done = false
     var hide = function () {
       if (done) return
       done = true
       var o = +getComputedStyle(splash).opacity
-      if (o < 0.05 || !splash.animate) { splash.className += ' is-done'; return }
+      if (o < 0.05 || !splash.animate) { finish(); return }
       splash.style.animation = 'none'
       splash.style.visibility = 'visible'
       var a = splash.animate([{ opacity: o }, { opacity: 0 }], { duration: 350, easing: 'ease' })
-      a.onfinish = function () { splash.className += ' is-done' }
+      a.onfinish = function () { finish(); splash.style.animation = ''; splash.style.visibility = '' }
     }
     setTimeout(hide, 2500)
     try { document.fonts.ready.then(hide, hide) } catch (e) { hide() }
   })
-
-  // Dil dəyişəndə (AZ ⇄ RU) olduğun yer saxlanılır: səhifə yuxarıdan aşağı sürüşmədən
-  // birbaşa həmin bölmədə açılır, giriş animasiyası təkrar oynamır. Nav.jsx yazır, burada oxunur.
-  try {
-    var raw = sessionStorage.getItem('arzumSpot')
-    if (raw) {
-      sessionStorage.removeItem('arzumSpot')
-      var spot = JSON.parse(raw)
-      if (spot && typeof spot.id === 'string' && Date.now() - spot.t < 15000) {
-        var root = document.documentElement
-        root.classList.add('lang-switch')
-        root.style.scrollBehavior = 'auto'
-        // Şəkillər/bölmələr yükləndikcə səhifə hündürlüyü dəyişir, ona görə 1.5 san ərzində
-        // bölməni yerində saxlayırıq. İstifadəçi özü sürüşdürən kimi dayanırıq.
-        var stop = false, until = 0
-        var halt = function () { stop = true }
-        var align = function () {
-          var el = document.getElementById(spot.id)
-          if (stop || !el) return
-          var d = el.getBoundingClientRect().top - (+spot.top || 0)
-          if (Math.abs(d) > 1) window.scrollTo(0, window.pageYOffset + d)
-          if (Date.now() < until) requestAnimationFrame(align)
-          else root.style.scrollBehavior = ''
-        }
-        ;['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
-          window.addEventListener(ev, halt, { passive: true, once: true })
-        })
-        document.addEventListener('DOMContentLoaded', function () { until = Date.now() + 1500; align() })
-      }
-    }
-  } catch (e) { /* sessionStorage yoxdursa sadəcə yuxarıdan açılır */ }
 })()

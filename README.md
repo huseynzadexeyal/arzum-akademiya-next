@@ -35,8 +35,8 @@ Node.js 20.9+ lazımdır (tövsiyə: 22 və ya 24 LTS).
 ```
 src/
   app/
-    (az)/layout.jsx, page.jsx     →  /      (Azərbaycan dili, <html lang="az">)
-    (ru)/layout.jsx, ru/page.jsx  →  /ru/   (rus dili, <html lang="ru">)
+    [[...locale]]/layout.jsx, page.jsx  →  /  (az) və /ru/ (ru) — bir root layout,
+                                          dil keçidi səhifəni yenidən yükləmir
     (elaqe)/elaqe/                →  /elaqe/ (QR kodun açdığı əlaqə səhifəsi, JS-siz)
     sitemap.js, robots.js         →  /sitemap.xml, /robots.txt
   components/

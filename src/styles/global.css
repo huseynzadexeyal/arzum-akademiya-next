@@ -39,7 +39,7 @@
   background: var(--page); opacity: 0; visibility: hidden; pointer-events: none;
   animation: splashIn 0.3s ease 0.4s forwards, splashOut 0.4s ease 6s forwards;
 }
-.splash.is-done, .lang-switch .splash { display: none; }
+[data-loaded] .splash { display: none; }
 .splash-ring {
   position: relative; display: grid; place-items: center; width: 148px; height: 148px; border-radius: 50%;
 }

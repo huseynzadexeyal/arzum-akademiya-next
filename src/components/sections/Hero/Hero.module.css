@@ -30,8 +30,6 @@
 .title { margin-bottom: 22px; font-size: clamp(1.9rem, 4.1vw, 3.3rem); font-weight: 700; color: var(--navy); }
 .wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; }
 .wm span { display: inline-block; animation: wordUp 0.75s cubic-bezier(.3, 1.45, .5, 1) both; animation-delay: calc(0.1s + var(--i) * 0.12s); }
-/* Dil dəyişəndə başlıq animasiyası təkrar oynamasın */
-:global(.lang-switch) .wm span { animation: none; }
 @keyframes wordUp { from { transform: translateY(110%) rotate(6deg); } to { transform: none; } }
 
 /* ---- qaranlıq rejim: ulduzlu gecə səması ---- */
