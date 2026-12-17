@@ -52,6 +52,12 @@ export default function Lightbox({ items, index, title, emoji, empty, labels, on
     }
   }, [index, len, items])
 
+  // Çox şəkilli albomda seçilmiş kiçik şəkil zolaqdan kənarda qalmasın
+  useEffect(() => {
+    if (index === null) return
+    dialog.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [index])
+
   if (index === null) return null
 
   const cur = items[index]

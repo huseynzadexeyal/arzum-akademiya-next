@@ -1,6 +1,7 @@
 // Hər iki dilin <html> qabığı (yalnız lang fərqlidir). Server komponentidir: brauzerə JS göndərmir.
 import '@/styles/fonts.css'
 import '@/styles/global.css'
+import ThemeScript from '@/components/ThemeScript'
 
 // İlk ekranda görünən şriftlər əvvəlcədən yüklənir: başlıq gec gəlib mətni sıçratmasın (CLS)
 const PRELOAD = {
@@ -23,8 +24,7 @@ export default function RootDocument({ lang, children }) {
           <link key={f} rel="prefetch" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="" />
         ))}
         {/* Tema səhifə görünməzdən əvvəl qoyulmalıdır, ona görə adi (sinxron) skriptdir — 2 KB */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/theme-init.js" />
+        <ThemeScript />
       </head>
       <body>
         {/* Loading ekranı: yalnız yükləmə 0.4 san-dən uzun çəkəndə görünür (sürətli internetdə heç görünmür).

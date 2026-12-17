@@ -39,6 +39,14 @@ describe('məlumat uyğunluğu', () => {
   it('hər albomun adı hər dildə var (sıra və say eyni)', () => {
     for (const t of Object.values(T)) expect(t.albums).toHaveLength(ALBUMS.length)
   })
+  it('albom qovluqlarının adları təkrarlanmır və URL üçün təhlükəsizdir', () => {
+    const slugs = ALBUMS.map((a) => a.slug)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const s of slugs) expect(s).toMatch(/^[a-z0-9-]+$/)
+  })
+  it('hər alboma aid ad və başlıq doludur', () => {
+    for (const t of Object.values(T)) for (const a of t.albums) expect(a.filter((x) => x.trim())).toHaveLength(2)
+  })
   it('menyu açarları hər dildə var', () => {
     for (const t of Object.values(T)) for (const [, k] of NAV_LINKS) expect(t.nav).toHaveProperty(k)
   })

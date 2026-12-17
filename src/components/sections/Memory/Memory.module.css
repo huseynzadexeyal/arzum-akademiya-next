@@ -1,6 +1,5 @@
 .mem {
   padding: clamp(64px, 11vh, 120px) var(--gutter); background: #2b1016; color: #fff;
-  content-visibility: auto; contain-intrinsic-size: auto 640px;
 }
 .title { margin-bottom: 14px; font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 700; }
 .lead { max-width: 45ch; margin-bottom: 26px; font-size: 1.15rem; color: #f1d9de; }

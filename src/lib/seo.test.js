@@ -33,6 +33,12 @@ describe('pageMetadata', () => {
       expect(description.length).toBeLessThanOrEqual(170)
     }
   })
+  it('writes the Bing verification tag only when the code is set', async () => {
+    const { pageMetadata } = await load('')
+    expect(pageMetadata('az').other).not.toHaveProperty('msvalidate.01')
+    vi.stubEnv('BING_SITE_VERIFICATION', ' ABC123 ')
+    expect(pageMetadata('az').other['msvalidate.01']).toBe('ABC123')
+  })
   it('AZ və RU başlıqları fərqlidir', async () => {
     const { pageMetadata } = await load('')
     expect(pageMetadata('az').title).not.toBe(pageMetadata('ru').title)

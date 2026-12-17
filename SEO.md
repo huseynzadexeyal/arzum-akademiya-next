@@ -13,7 +13,8 @@ Bu ünvandan `canonical`, `hreflang`, `og:url`, `og:image`, `sitemap.xml` (şək
 1. https://search.google.com/search-console → "Add property" → domeninizi əlavə edin.
 2. Təsdiq: "HTML tag" üsulunu seçin, `content="..."` içindəki kodu Vercel → Settings → Environment Variables bölməsində `GOOGLE_SITE_VERIFICATION` adı ilə yazın və Redeploy edin.
 3. "Sitemaps" bölməsində `sitemap.xml` yazıb göndərin.
-4. "URL Inspection" ilə əsas ünvanı yoxlayıb "Request indexing" basın.
+4. **AI cavabları:** Search Console-da saytın "Search generative AI features" siyahısına daxil olduğunu yoxlayın. Google AI Overviews və AI Mode-da görünmək üçün bunu şərt sayır (izah: https://support.google.com/webmasters/answer/16908024).
+5. "URL Inspection" ilə əsas ünvanı yoxlayıb "Request indexing" basın.
 
 Google adətən bir neçə gün-həftəyə saytı indeksləyir.
 
@@ -57,7 +58,7 @@ Saytda hazırdır:
 
 Siz etməlisiniz (təsir sırası ilə):
 1. Google Business Profile (3-cü bölmə): Gemini yerli suallarda buna baxır. Rəy və iş saatları vacibdir.
-2. Google Search Console və **Bing Webmaster Tools** (https://www.bing.com/webmasters): hər ikisində `sitemap.xml` göndərin.
+2. Google Search Console və **Bing Webmaster Tools** (https://www.bing.com/webmasters): hər ikisində `sitemap.xml` göndərin. Bing-in "HTML Meta Tag" kodunu Vercel → Environment Variables-da `BING_SITE_VERIFICATION` adı ilə yazın və Redeploy edin.
 3. FAQ-da qiymət və iş saatlarını yazın: valideynlər ən çox bunu soruşur, sayt isə cavab vermir.
 4. Akademiyanın adı, ünvanı və nömrəsi hər yerdə (sayt, Instagram, Google, kataloqlar) hərfi-hərfinə eyni olsun.
 5. Vercel → Firewall bölməsində "AI Bots" qaydasını **bloklamayın**.

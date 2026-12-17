@@ -1,7 +1,6 @@
 .memorial {
   display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center;
   padding: clamp(64px, 11vh, 120px) var(--gutter); background: var(--navy); color: #fff;
-  content-visibility: auto; contain-intrinsic-size: auto 640px;
 }
 .title { margin-bottom: 8px; font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 700; color: #fff; }
 .name { margin-bottom: 20px; font-size: 1.2rem; font-weight: 600; color: var(--sun); }

@@ -12,7 +12,12 @@ export function pageMetadata(lang) {
     description: t.desc,
     robots: { index: true, follow: true, 'max-image-preview': 'large' },
     icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
-    other: { 'geo.region': 'AZ-BA', 'geo.placename': 'Binəqədi, Bakı' },
+    other: {
+      'geo.region': 'AZ-BA',
+      'geo.placename': 'Binəqədi, Bakı',
+      // Bing Webmaster Tools ownership code (Bing also feeds Copilot)
+      ...(process.env.BING_SITE_VERIFICATION && { 'msvalidate.01': process.env.BING_SITE_VERIFICATION.trim() }),
+    },
     openGraph: {
       type: 'website',
       siteName: 'Arzum Akademiya',

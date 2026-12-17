@@ -1,6 +1,5 @@
 .enroll {
   display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start;
-  content-visibility: auto; contain-intrinsic-size: auto 560px;
 }
 
 .form { display: grid; gap: 18px; padding: 32px; border-radius: 28px; background: #fff; color: var(--navy); }
