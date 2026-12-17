@@ -66,6 +66,16 @@ for (const [from, to] of MERGED) {
   }
 }
 
+// 4) Photos of the removed "bagca" album, deleted at the owner's request. The byte size is checked so that
+// a different photo saved later under the same name is never deleted.
+const REMOVED_PHOTOS = { '1.jpg': 104891, '2.jpg': 452735, '3.jpg': 345562, '4.jpg': 132123 }
+for (const [name, size] of Object.entries(REMOVED_PHOTOS)) {
+  const photo = `${GALLERY}/bagca/${name}`
+  if (!existsSync(photo) || statSync(photo).size !== size) continue
+  rmSync(photo)
+  console.log(`clean: ${photo} silindi`)
+}
+
 // Saytdan çıxarılmış albomların boş qovluqları (içində başqa fayl varsa, toxunulmur)
 for (const album of ['qurban', 'kukla', 'bagca', ...MERGED.map(([from]) => from)]) {
   const dir = `${GALLERY}/${album}`
