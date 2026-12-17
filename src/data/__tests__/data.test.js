@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { T } from '@/data/i18n'
-import { PUPPETS, PROPS } from '@/data/theatre'
+import { existsSync } from 'node:fs'
+import { SHOWS } from '@/data/theatre'
 import { ICONS } from '@/data/activities'
 import { NAV_LINKS, SPY_ALIAS } from '@/data/nav'
 import { staff } from '@/data/staff'
+import { ALBUMS } from '@/data/albums'
 
 // Açar və massiv uzunluqlarının "forma"sını çıxarır (mətnin özünü yox)
 const shape = (v) => (Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v)
@@ -27,21 +29,15 @@ describe('i18n', () => {
 })
 
 describe('məlumat uyğunluğu', () => {
-  it('nağıl sayı: mətn, kuklalar və dekorlar eyni sayda', () => {
-    for (const t of Object.values(T)) {
-      expect(t.thTales).toHaveLength(PUPPETS.length)
-      expect(PROPS).toHaveLength(PUPPETS.length)
-    }
-  })
-  it('replikadakı personaj nömrələri mövcuddur', () => {
-    for (const t of Object.values(T)) {
-      t.thTales.forEach(([, , lines], i) => {
-        for (const [who] of lines) expect(who).toBeLessThan(PUPPETS[i].length)
-      })
-    }
+  it('hər tamaşanın AZ/RU mətni, videosu və üz şəkli var', () => {
+    for (const t of Object.values(T)) expect(t.thTales).toHaveLength(SHOWS.length)
+    for (const s of SHOWS) for (const f of [s.src, s.poster]) expect(existsSync(`public${f}`), f).toBe(true)
   })
   it('fəaliyyət kartları ikon sayına uyğundur', () => {
     for (const t of Object.values(T)) expect(t.acts).toHaveLength(ICONS.length)
+  })
+  it('hər albomun adı hər dildə var (sıra və say eyni)', () => {
+    for (const t of Object.values(T)) expect(t.albums).toHaveLength(ALBUMS.length)
   })
   it('menyu açarları hər dildə var', () => {
     for (const t of Object.values(T)) for (const [, k] of NAV_LINKS) expect(t.nav).toHaveProperty(k)

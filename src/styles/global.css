@@ -10,7 +10,7 @@
   --ink: #12304a;
   --heading: #0a2540;
   --line: #d7e5ec;
-  --gutter: max(5vw, calc((100vw - 1180px) / 2));
+  --gutter: max(5vw, calc((100vw - 1240px) / 2));
 
   --display: 'Unbounded', 'Onest', system-ui, sans-serif;
   --body: 'Onest', system-ui, sans-serif;
@@ -75,9 +75,9 @@ a { color: inherit; }
 button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
+@media (max-width: 1240px) { html { scroll-padding-top: 116px; } }
 @media (max-width: 800px) {
   :root { --gutter: max(20px, 5vw); }
-  html { scroll-padding-top: 116px; }
   body { font-size: 1rem; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 

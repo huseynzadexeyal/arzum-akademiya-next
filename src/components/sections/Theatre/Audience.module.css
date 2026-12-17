@@ -1,0 +1,20 @@
+/* Səhnənin qarşısındakı tamaşaçılar. Yırğalanma bütöv <span> üzərindədir (GPU), <svg> içində deyil. */
+.audience { position: absolute; inset: auto 0 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.kid {
+  flex: 1 1 0; min-width: 0; max-width: 62px; margin: 0 -2px; position: relative; top: calc(var(--dy) * 0.6px); transform-origin: 50% 100%;
+  animation: sway 3.2s ease-in-out calc(var(--i) * -0.45s) infinite alternate;
+}
+.audience[data-cheer='true'] .kid { animation: cheer 0.45s ease-in-out calc(var(--i) * 0.06s) 12 alternate; }
+@keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes cheer { to { transform: translateY(-12px); } }
+
+.kidSvg { display: block; width: 100%; height: auto; overflow: visible; }
+.mouth { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0.8); }
+/* Əl çalma ~5 saniyə çəkir və dayanır */
+[data-cheer='true'] .handL { animation: clapL 0.28s ease-in-out 18 alternate; }
+[data-cheer='true'] .handR { animation: clapR 0.28s ease-in-out 18 alternate; }
+@keyframes clapL { from { transform: translate(2px, -10px); } to { transform: translate(15px, -16px); } }
+@keyframes clapR { from { transform: translate(-2px, -10px); } to { transform: translate(-15px, -16px); } }
+
+@media (max-width: 800px) { .kid { margin: 0 -5px; } .kid:nth-child(n + 12) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .kid, .audience[data-cheer='true'] .kid, [data-cheer='true'] .handL, [data-cheer='true'] .handR { animation: none; } }

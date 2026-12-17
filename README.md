@@ -24,7 +24,7 @@ Node.js 20.9+ lazımdır (tövsiyə: 22 və ya 24 LTS).
 | Telefon, Instagram, xəritə ünvanı | `src/data/contact.js` (sayt və /elaqe/ səhifəsi buradan oxuyur) |
 | Kollektiv (ad, vəzifə, şəkil) | `src/data/staff.js`, şəkillər `public/photos/staff/` |
 | Bayram şəkilləri və videoları | `public/gallery/<albom>/` |
-| Kukla teatrı nağılları | `src/data/theatre.js` |
+| Kukla teatrı tamaşaları (videolar `public/videos/`) | `src/data/theatre.js` |
 | SEO (başlıq, təsvir, JSON-LD) | `src/lib/seo.js` |
 | Saytın ünvanı | `.env.production` → `NEXT_PUBLIC_SITE_URL` |
 
@@ -53,7 +53,9 @@ public/
 
   theme-init.js tema səhifə görünməzdən əvvəl qoyulur
 scripts/
-  images.mjs    kollektiv şəkillərindən WebP (400/800) yaradır — dev/build əvvəli avtomatik
+  images.mjs    kollektiv və qalereya şəkillərindən yüngül WebP yaradır — dev/build əvvəli avtomatik
+  media.mjs     qalereya qaydaları (ölçülər, formatlar)
+  prune.mjs     build sonrası: orijinal şəkillər (GPS-li, ağır) sayta çıxmır
   checks.mjs    build əvvəli xəbərdarlıqlar (unudulmuş ünvan, boş qalereya)
   csp.mjs       build sonrası: hər səhifəyə sərt CSP (daxili skriptlərin barmaq izləri)
 ```
@@ -64,7 +66,7 @@ scripts/
 - **Server / brauzer:** `page.jsx` serverdə (build zamanı) işləyir: qalereya fayllarını oxuyur, JSON-LD yazır. `Site.jsx` (`'use client'`) brauzerdə "canlanır": animasiyalar, teatr, lightbox, forma.
 - **Yalnız brauzerdə bilinən dəyərlər** (ekran ölçüsü, saxlanılmış tema, saat) `useClientValue` (`useSyncExternalStore`) ilə oxunur: server HTML-i ilə uyğunsuzluq (hydration xətası) olmur.
 - **Tema:** `public/theme-init.js` `<head>`-də ilk boyadan əvvəl işləyir (yanıb-sönmə yoxdur). Gün batımı hesabı `src/utils/sun.js` ilə eynidir — test bunu yoxlayır.
-- **Kuklalar** (`Puppets.jsx`, böyük SVG) ayrıca JS faylıdır və yalnız teatra yaxınlaşanda yüklənir.
+- **Kukla teatrı** (`Theatre.jsx`): tamaşalar `src/data/theatre.js`-də sadalanır. Video yalnız bölməyə yaxınlaşanda qurulur, ekrandan çıxanda dayanır.
 
 ## Yerləşdirmə
 

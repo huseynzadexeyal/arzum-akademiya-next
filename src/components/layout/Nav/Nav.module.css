@@ -30,7 +30,9 @@
 a.chip { display: inline-grid; place-items: center; text-decoration: none; }
 :global([data-theme='dark']) .chip[aria-pressed='true'], :global([data-theme='dark']) .chip[aria-current='page'] { color: #0b3c5d; }
 
-@media (max-width: 800px) {
+/* Telefon VƏ planşet: 7 menyu linki bir sətrə yalnız ~1240px-dən sonra sığır (rus dilində sözlər uzundur).
+   Həddi dəyişsəniz Nav.jsx-dəki TWO_ROWS və global.css-dəki scroll-padding-top ilə birlikdə dəyişin. */
+@media (max-width: 1240px) {
   /* 1-ci sətir: loqo + dil/rejim. 2-ci sətir: sürüşən bölmə düymələri */
   .nav {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'brand tools' 'links links';
@@ -44,8 +46,6 @@ a.chip { display: inline-grid; place-items: center; text-decoration: none; }
   .logo { width: 44px; height: 44px; }
   .tools { grid-area: tools; gap: 6px; padding-right: max(14px, 4vw); }
   .chip { min-width: 40px; min-height: 40px; padding: 4px 8px; }
-  .call { display: none; }
-
   .links {
     grid-area: links; gap: 8px; padding: 6px 32px 10px max(14px, 4vw);
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
@@ -64,3 +64,6 @@ a.chip { display: inline-grid; place-items: center; text-decoration: none; }
   .links a[aria-current='true'] { background: var(--heading); color: var(--page); text-decoration: none; }
   :global([data-theme='dark']) .links a[aria-current='true'] { color: #0b3c5d; }
 }
+
+/* Telefonda nömrə ekranın altındakı zəng kartındadır (CallBar) */
+@media (max-width: 800px) { .call { display: none; } }

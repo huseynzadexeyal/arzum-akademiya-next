@@ -50,7 +50,7 @@
    (Əvvəl CSS background idi — o, lazy deyil, səhifə açılan kimi 7 şəkil yüklənirdi.) */
 .photo .blur {
   position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover;
-  filter: blur(18px) saturate(1.1); opacity: 0.85; pointer-events: none;
+  opacity: 0.85; pointer-events: none;
 }
 .photo .main {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;

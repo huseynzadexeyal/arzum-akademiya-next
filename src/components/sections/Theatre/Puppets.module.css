@@ -1,11 +1,14 @@
+/* SÜRƏT QAYDASI: <svg> İÇİNDƏKİ elementlərin animasiyası GPU-da yox, əsas thread-də çəkilir (hər kadr bahadır).
+   Ona görə xırda hərəkətlər (göz, quyruq, əl...) yalnız DANIŞAN kuklada işləyir: [data-talk='true'].
+   Qalan kuklaların rəqsi Theatre.module.css-də, bütöv <span> üzərindədir və pulsuzdur (GPU). */
+
 /* Personajlar */
-.svg { display: block; width: 1.45em; height: auto; overflow: visible; filter: drop-shadow(0 6px 0 #0002); }
+.svg { display: block; width: 1.45em; height: auto; overflow: visible; }
 .head { display: block; width: 100%; height: 100%; }
 
 /* Gözlər qırpılır */
-.eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.4s infinite; }
-.wolf .eyes { animation-delay: -1.3s; }
-.granny .eyes { animation-delay: -2.6s; }
+.eyes { transform-box: fill-box; transform-origin: center; }
+[data-talk='true'] .eyes { animation: blink 2.2s infinite; }
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(0.08); } }
 
 /* Bəbəklər kursoru izləyir (Theatre.jsx --lx / --ly yazır) */
@@ -17,47 +20,55 @@
 @keyframes yap { from { transform: scaleY(0.4); } to { transform: scaleY(1.2); } }
 
 /* Qırmızı papaq əl yelləyir */
-.wave { transform-origin: 148px 188px; animation: wave 1.1s ease-in-out infinite alternate; }
+.wave { transform-origin: 148px 188px; }
+[data-talk='true'] .wave { animation: wave 1.1s ease-in-out infinite alternate; }
 @keyframes wave { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
 
 /* Canavar quyruq bulayır, qulaq tərpədir */
-.tail { transform-origin: 148px 222px; animation: wag 0.55s ease-in-out infinite alternate; }
+.tail { transform-origin: 148px 222px; }
+[data-talk='true'] .tail { animation: wag 0.55s ease-in-out infinite alternate; }
 @keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-.earL { transform-origin: 62px 74px; animation: twitch 5.2s infinite; }
-.earR { transform-origin: 138px 74px; animation: twitch 5.2s -2.4s infinite reverse; }
+.earL { transform-origin: 62px 74px; }
+[data-talk='true'] .earL { animation: twitch 5.2s infinite; }
+.earR { transform-origin: 138px 74px; }
+[data-talk='true'] .earR { animation: twitch 5.2s -2.4s infinite reverse; }
 @keyframes twitch { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-9deg); } 95% { transform: rotate(4deg); } }
 
 /* Əsa və üzüm qabı yüngül yellənir */
-.cane { transform-origin: 150px 154px; animation: sway 2.4s ease-in-out infinite alternate; }
-.bowl { transform-origin: 100px 240px; animation: sway 2s ease-in-out infinite alternate; }
-.club { transform-origin: 178px 250px; animation: sway 1.6s ease-in-out infinite alternate; }
+.cane { transform-origin: 150px 154px; }
+[data-talk='true'] .cane { animation: sway 2.4s ease-in-out infinite alternate; }
+.bowl { transform-origin: 100px 240px; }
+[data-talk='true'] .bowl { animation: sway 2s ease-in-out infinite alternate; }
+.club { transform-origin: 178px 250px; }
+[data-talk='true'] .club { animation: sway 1.6s ease-in-out infinite alternate; }
 @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 
 /* Pəri qanadları çırpılır, parıltılar yanıb-sönür */
-.wingL { transform-origin: 84px 170px; animation: flap 0.5s ease-in-out infinite alternate; }
-.wingR { transform-origin: 116px 170px; animation: flap 0.5s ease-in-out infinite alternate-reverse; }
+.wingL { transform-origin: 84px 170px; }
+[data-talk='true'] .wingL { animation: flap 0.5s ease-in-out infinite alternate; }
+.wingR { transform-origin: 116px 170px; }
+[data-talk='true'] .wingR { animation: flap 0.5s ease-in-out infinite alternate-reverse; }
 @keyframes flap { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-.spark { animation: twinkle 1.3s ease-in-out infinite alternate; }
+[data-talk='true'] .spark { animation: twinkle 1.3s ease-in-out infinite alternate; }
 @keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
 
-/* Tamaşaçı uşaqlar */
+/* Tamaşaçı uşaqlar: alqış ~5 saniyə çəkir və dayanır (sonsuz idi: səhnə açıq qaldıqca telefon işləyirdi) */
 .kidSvg { display: block; width: 100%; height: auto; overflow: visible; }
 .handL, .handR { transition: transform 0.2s; }
-[data-cheer='true'] .handL { animation: clapL 0.28s ease-in-out infinite alternate; }
-[data-cheer='true'] .handR { animation: clapR 0.28s ease-in-out infinite alternate; }
+[data-cheer='true'] .handL { animation: clapL 0.28s ease-in-out 18 alternate; }
+[data-cheer='true'] .handR { animation: clapR 0.28s ease-in-out 18 alternate; }
+[data-cheer='true'] .eyes { animation: none; }
+[data-cheer='true'] .mouth { animation-iteration-count: 20; }
 @keyframes clapL { from { transform: translate(2px, -10px); } to { transform: translate(15px, -16px); } }
 @keyframes clapR { from { transform: translate(-2px, -10px); } to { transform: translate(-15px, -16px); } }
 
 /* Dekor */
 .scenery { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.cloud { animation: drift 26s ease-in-out infinite alternate; }
-.c2 { animation-duration: 34s; animation-delay: -9s; }
-@keyframes drift { from { transform: translateX(-5px); } to { transform: translateX(7px); } }
-
 @media (max-width: 800px) {
   .svg { width: 1.5em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .eyes, .wave, .tail, .earL, .earR, .handL, .handR, .cane, .bowl, .club, .wingL, .wingR, .spark, .cloud, [data-talk='true'] .mouth { animation: none; }
+  [data-talk='true'] :is(.eyes, .wave, .tail, .earL, .earR, .cane, .bowl, .club, .wingL, .wingR, .spark, .mouth),
+  [data-cheer='true'] :is(.handL, .handR) { animation: none; }
   .pupil { transition: none; transform: none; }
 }

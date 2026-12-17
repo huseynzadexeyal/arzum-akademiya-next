@@ -1,10 +1,14 @@
 import { useEffect, useRef } from 'react'
 import styles from './Lightbox.module.css'
 
-// Albom görüntüləyicisi: şəkil və video, ← → ilə keçid, Esc ilə bağlanır, altda kiçik şəkillər.
+const SWIPE = 50 // px: bundan qısa hərəkət toxunuş sayılır
+
+// Albom görüntüləyicisi: şəkil və video, ← → və ya barmaqla sürüşdürmə ilə keçid, Esc ilə bağlanır, altda kiçik şəkillər.
+// items: { type, src, thumb?, poster? } (src/lib/gallery.js)
 export default function Lightbox({ items, index, title, emoji, empty, labels, onChange }) {
   const len = items.length
   const dialog = useRef(null)
+  const touch = useRef(null) // barmaqla sürüşdürmənin başlanğıc nöqtəsi
   const open = index !== null
 
   // Açılanda fokus bağla düyməsinə keçir, bağlananda əvvəlki elementə qayıdır
@@ -39,10 +43,32 @@ export default function Lightbox({ items, index, title, emoji, empty, labels, on
     }
   }, [index, len, onChange])
 
+  // Qonşu şəkillər əvvəlcədən yüklənir: keçid dərhal olur (videolar yüklənmir, trafik getməsin)
+  useEffect(() => {
+    if (index === null || len < 2) return
+    for (const d of [1, -1]) {
+      const it = items[(index + d + len) % len]
+      if (it.type === 'photo') new Image().src = it.src
+    }
+  }, [index, len, items])
+
   if (index === null) return null
 
   const cur = items[index]
   const stop = (e) => e.stopPropagation()
+  const onTouchStart = (e) => {
+    // Bir barmaq: sürüşdürmə. İki barmaq (böyütmə) və video (öz idarəetməsi var) sayılmır.
+    touch.current = e.touches.length === 1 && cur?.type !== 'video' ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null
+  }
+  const onTouchEnd = (e) => {
+    const from = touch.current
+    touch.current = null
+    if (!from || len < 2 || (window.visualViewport?.scale ?? 1) > 1.05) return // böyüdülmüş şəkildə keçid olmasın
+    const dx = e.changedTouches[0].clientX - from.x
+    const dy = e.changedTouches[0].clientY - from.y
+    if (Math.abs(dx) < SWIPE || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    onChange((index + (dx < 0 ? 1 : -1) + len) % len)
+  }
   const step = (d) => (e) => { e.stopPropagation(); onChange((index + d + len) % len) }
 
   return (
@@ -56,12 +82,12 @@ export default function Lightbox({ items, index, title, emoji, empty, labels, on
           {len > 1 && <button className={`${styles.nav} ${styles.prev}`} aria-label={labels.prev} onClick={step(-1)}>‹</button>}
           {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
           <figure onClick={stop}>
-            <div className={styles.media}>
+            <div className={styles.media} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null }}>
               {cur.type === 'video' ? (
                 // eslint-disable-next-line jsx-a11y/media-has-caption -- kukla tamaşası videoları, altyazı mətni yoxdur
-                <video key={cur.src} src={cur.src} controls autoPlay playsInline preload="metadata" />
+                <video key={cur.src} src={cur.src} poster={cur.poster} controls autoPlay playsInline preload="metadata" />
               ) : (
-                <img key={cur.src} src={cur.src} alt={title} />
+                <img key={cur.src} src={cur.src} alt={title} decoding="async" />
               )}
             </div>
             <figcaption><span>{title}</span><b>{index + 1} / {len}</b></figcaption>
@@ -69,7 +95,8 @@ export default function Lightbox({ items, index, title, emoji, empty, labels, on
               <div className={styles.thumbs}>
                 {items.map((it, k) => (
                   <button key={it.src} aria-label={`${k + 1}`} aria-current={k === index ? 'true' : undefined} onClick={() => onChange(k)}>
-                    {it.type === 'video' ? <span>▶</span> : <img src={it.src} alt="" loading="lazy" />}
+                    {(it.thumb || it.type === 'photo') && <img src={it.thumb || it.src} alt="" width="58" height="58" loading="lazy" decoding="async" />}
+                    {it.type === 'video' && <span>▶</span>}
                   </button>
                 ))}
               </div>

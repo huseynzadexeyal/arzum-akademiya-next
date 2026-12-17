@@ -766,8 +766,8 @@ export function RedHoodScene() {
   return (
     <svg className={styles.scenery} viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
       <g fill="#fff" opacity=".95">
-        <g className={styles.cloud}><ellipse cx="36" cy="16" rx="12" ry="5" /><ellipse cx="44" cy="12" rx="8" ry="5.5" /><ellipse cx="29" cy="13" rx="7" ry="4.5" /></g>
-        <g className={`${styles.cloud} ${styles.c2}`}><ellipse cx="122" cy="11" rx="11" ry="4.6" /><ellipse cx="128" cy="8" rx="7" ry="4.6" /><ellipse cx="116" cy="9" rx="6" ry="4" /></g>
+        <g><ellipse cx="36" cy="16" rx="12" ry="5" /><ellipse cx="44" cy="12" rx="8" ry="5.5" /><ellipse cx="29" cy="13" rx="7" ry="4.5" /></g>
+        <g><ellipse cx="122" cy="11" rx="11" ry="4.6" /><ellipse cx="128" cy="8" rx="7" ry="4.6" /><ellipse cx="116" cy="9" rx="6" ry="4" /></g>
       </g>
       <path d="M0 62 Q40 54 80 60 Q120 66 160 57 V90 H0Z" fill="#5bb449" />
       <path d="M0 72 Q50 66 100 72 Q135 76 160 70 V90 H0Z" fill="#6fc65a" />
@@ -835,8 +835,8 @@ export function QogalScene() {
   return (
     <svg className={styles.scenery} viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
       <g fill="#fff" opacity=".95">
-        <g className={styles.cloud}><ellipse cx="110" cy="14" rx="14" ry="5.5" /><ellipse cx="120" cy="10" rx="9" ry="5.5" /><ellipse cx="102" cy="11" rx="7" ry="4.5" /></g>
-        <g className={`${styles.cloud} ${styles.c2}`}><ellipse cx="62" cy="22" rx="10" ry="4" /><ellipse cx="68" cy="19" rx="6" ry="4" /></g>
+        <g><ellipse cx="110" cy="14" rx="14" ry="5.5" /><ellipse cx="120" cy="10" rx="9" ry="5.5" /><ellipse cx="102" cy="11" rx="7" ry="4.5" /></g>
+        <g><ellipse cx="62" cy="22" rx="10" ry="4" /><ellipse cx="68" cy="19" rx="6" ry="4" /></g>
       </g>
       {/* uzaq meşə */}
       <path d="M90 58 Q104 40 120 50 Q136 36 160 48 V62 H90Z" fill="#4a9b5a" />

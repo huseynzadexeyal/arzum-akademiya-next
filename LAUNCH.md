@@ -8,12 +8,12 @@ Aşağıdakıları hazır olduqca doldurun, hər biri 1-5 dəqiqədir. `npm run 
 2. İçindəki ünvanı real domenlə əvəz edin, sonda `/` olmadan: `NEXT_PUBLIC_SITE_URL=https://arzumakademiya.az`
 3. `npm run build`. İndən canonical, sitemap.xml, robots.txt və WhatsApp/Instagram önizləmə şəkli avtomatik yaranır.
 4. Hosting panelində (Netlify, Cloudflare Pages, Vercel) domeni bağlayın, DNS qeydlərini panel göstərir. HTTPS avtomatik olur.
-5. Google Search Console-da domeni əlavə edin, `sitemap.xml` göndərin. `index.html`-də hazır şərh edilmiş `google-site-verification` sətrini açıb kodu yazın.
+5. Google Search Console-da domeni əlavə edin, təsdiq kodunu `GOOGLE_SITE_VERIFICATION` dəyişəninə yazın, `sitemap.xml` göndərin (bax `SEO.md`).
 6. Google Business Profile açın (Maps-da görünmək üçün ən güclü addım).
 
 ## 2. Dəqiq ünvan
 `src/data/contact.js` → `mapQuery` sətrini dəqiq ünvanla əvəz edin (küçə, ev nömrəsi, rayon, Bakı), sonra yanındakı `// TODO` şərhini silin.
-İstəsəniz `index.html`-dəki JSON-LD-də `streetAddress`, `src/data/i18n/az.js` və `ru.js`-də `addr` sahələrini də dəqiqləşdirin.
+İstəsəniz `src/lib/seo.js`-dəki JSON-LD-də `streetAddress`, `src/data/i18n/az.js` və `ru.js`-də `addr` sahələrini də dəqiqləşdirin.
 
 ## 3. Kollektiv
 `src/data/staff.js`: hər kart üçün `name`-ə real adı yazın, şəkli `public/photos/staff/` qovluğuna atın və `photo`-ya fayl adını yazın (məs. `'1.jpg'`). Şəkil kvadrat, 600 px, .jpg/.webp.
@@ -21,15 +21,15 @@ Valideyn razılığı olmadan uşaq şəkli və adı yerləşdirməyin.
 
 ## 4. Qalereya
 Şəkil və videoları `public/gallery/<albom>/` qovluğuna atın (`1.jpg`, `2.jpg`, `3.mp4` ...). Kod dəyişməyə ehtiyac yoxdur.
-Yalnız şəkil olan albomlar saytda görünür. Şəkilləri əvvəlcədən 1600 px eninə və WebP formatına salın, videolar 20 MB-dan az olsun.
+Telefon şəklini olduğu kimi atın: yüngül WebP versiyaları build zamanı özü yaranır, orijinal (və içindəki GPS) sayta çıxmır. Videolar 20 MB-dan az olsun, üz şəklini `3.poster.jpg` adı ilə yanına qoyun.
 
 ## 5. Vercel-ə yerləşdirmə
 Layihədə `vercel.json` hazırdır: sayt **statik** kimi yayımlanır (`framework: null`, `out/` qovluğu), təhlükəsizlik və keş başlıqları daxildir.
 **Vacib:** `vercel.json`-da `framework`-ü `nextjs` etməyin. Statik export (`output: 'export'`) ilə Vercel-in Next.js builder-i `NEXT_NO_ROUTES_MANIFEST` xətası verir.
 1. Layihəni GitHub-a yükləyin (əvvəl bir dəfə `npm install` işlədib yenilənmiş `package-lock.json`-u da commit edin).
 2. vercel.com → Add New → Project → GitHub repozitoriyasını seçin → Deploy. Başqa ayar lazım deyil.
-3. Domen alınana qədər Vercel `layihə.vercel.app` ünvanı verir. `NEXT_PUBLIC_SITE_URL`-i hələ **yazmayın**: səhv canonical Google üçün zərərlidir. Sayt bu halda canonical və sitemap olmadan işləyir.
-4. Domen alınanda: Project → Settings → Domains → domeni əlavə edin və DNS qeydlərini domen qeydiyyatçısında yazın (Vercel dəqiq göstərir). Sonra Settings → Environment Variables → `NEXT_PUBLIC_SITE_URL=https://sizin-domen.az` əlavə edib Redeploy edin.
+3. Domen alınana qədər Vercel `layihə.vercel.app` ünvanı verir. Canonical və sitemap həmin ünvanla avtomatik yaranır.
+4. Domen alınanda: Project → Settings → Domains → domeni əlavə edin və DNS qeydlərini domen qeydiyyatçısında yazın (Vercel dəqiq göstərir). Sonra **Redeploy** edin: sayt yeni domeni özü götürür.
 5. Hər `git push` avtomatik yeni versiya yerləşdirir. Alternativ: `npx vercel --prod` (terminaldan).
 Qeyd: `public/_headers` yalnız Netlify/Cloudflare üçündür, Vercel onu istifadə etmir, onun əvəzi `vercel.json`-dur.
 
@@ -53,7 +53,7 @@ Sayt statikdir: serveri, bazası, admin paneli yoxdur, forma məlumatı WhatsApp
 - [ ] Domen qeydiyyatçısında **Domain lock / Transfer lock** aktiv; domen avtomatik yenilənsin (müddəti bitən domen oğurlanır).
 - [ ] GitHub repo **Private**; `main` branch-da *Branch protection* (CI keçmədən merge olmasın).
 - [ ] Vercel-də yalnız `main` production-a gedir; preview linkləri açıq paylaşılmasın.
-- [ ] `.env*` fayllarına heç vaxt parol/API açarı yazma (Vite `VITE_` dəyişənlərini brauzerə açıq göndərir).
+- [ ] `.env*` fayllarına heç vaxt parol/API açarı yazma (`NEXT_PUBLIC_` ilə başlayan dəyişənlər brauzerə açıq gedir).
 - [ ] Domen qoşulandan sonra yoxla: https://securityheaders.com (hədəf: **A** və ya **A+**) və https://observatory.mozilla.org.
 
 **Müntəzəm (ayda bir):**

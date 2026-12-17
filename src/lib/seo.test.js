@@ -24,6 +24,15 @@ describe('pageMetadata', () => {
     expect(ru.alternates.languages).toMatchObject({ az: '/', ru: '/ru/', 'x-default': '/' })
     expect(ru.openGraph.locale).toBe('ru_RU')
   })
+  it('başlıq və təsvir Google-da kəsilməyəcək uzunluqdadır', async () => {
+    const { pageMetadata } = await load('')
+    for (const lang of ['az', 'ru']) {
+      const { title, description } = pageMetadata(lang)
+      expect(title.length).toBeLessThanOrEqual(68)
+      expect(description.length).toBeGreaterThanOrEqual(70)
+      expect(description.length).toBeLessThanOrEqual(170)
+    }
+  })
   it('AZ və RU başlıqları fərqlidir', async () => {
     const { pageMetadata } = await load('')
     expect(pageMetadata('az').title).not.toBe(pageMetadata('ru').title)
@@ -36,7 +45,21 @@ describe('jsonLd', () => {
     const s = jsonLd('az')
     expect(s).not.toMatch(/</)
     const data = JSON.parse(s)
-    expect(data.url).toBe('https://a.az/')
-    expect(data.telephone).toMatch(/^\+994/)
+    const [school, website, page] = data['@graph']
+    expect(school.url).toBe('https://a.az/')
+    expect(school.telephone).toMatch(/^\+994/)
+    expect(website.publisher['@id']).toBe(school['@id'])
+    expect(page.about['@id']).toBe(school['@id'])
+  })
+  it('RU səhifəsi öz ünvanını, amma eyni bağçanı göstərir', async () => {
+    const { jsonLd } = await load('https://a.az')
+    const graph = (l) => JSON.parse(jsonLd(l))['@graph']
+    expect(graph('ru')[2].url).toBe('https://a.az/ru/')
+    expect(graph('ru')[0]['@id']).toBe(graph('az')[0]['@id'])
+  })
+  it('FAQ cavablarında {tel} yeri nömrə ilə dolur', async () => {
+    const { jsonLd } = await load('')
+    expect(jsonLd('az')).not.toContain('{tel}')
+    expect(jsonLd('az')).toContain('051 429 65 63')
   })
 })

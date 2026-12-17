@@ -37,7 +37,7 @@ export default [
   },
   {
     // Node mühitində işləyən fayllar
-    files: ['*.{js,mjs}', 'scripts/**/*.mjs', 'src/lib/**/*.js', 'src/app/**/*.js'],
+    files: ['*.{js,mjs}', 'scripts/**/*.mjs', 'src/lib/**/*.{js,mjs}', 'src/app/**/*.js'],
     languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: globals.node },
   },
 ]

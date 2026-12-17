@@ -2,20 +2,16 @@
 
 Saytın texniki SEO hissəsi hazırdır. Amma **kodla 1-ci yerə çıxmaq zəmanəti vermək olmur**: Google sıralamanı sayta, Google Maps profilinə, rəylərə və rəqiblərə baxaraq həftələr-aylar ərzində müəyyən edir. Aşağıdakı addımları ardıcıl etsəniz, "Binəqədi" üzrə yerli axtarışlarda yuxarı çıxma şansı ən yüksək olur.
 
-## 1. Saytın ünvanını verin (ən vacib texniki addım)
-Domen alıb (məs. `arzumakademiya.az`) yerləşdirəndən sonra:
+## 1. Saytın ünvanı
+**Vercel-də heç nə yazmaq lazım deyil:** build zamanı əsas domen avtomatik götürülür (əvvəl `layihə.vercel.app`, öz domeninizi bağlayandan sonra o domen). Domeni bağlayandan sonra bir dəfə **Redeploy** edin.
 
-1. `.env.example` faylını `.env.production` adı ilə kopyalayın.
-2. İçində `NEXT_PUBLIC_SITE_URL=https://sizin-domen.az` yazın (sonda `/` olmasın).
-3. `npm run build` edin.
+Başqa hostinqdə və ya ünvanı əl ilə sabitləmək istəsəniz: `.env.production` faylında `NEXT_PUBLIC_SITE_URL=https://sizin-domen.az`.
 
-Bu zaman sayt avtomatik olaraq `canonical`, `og:url`, `og:image`, `sitemap.xml` və `robots.txt` yaradır.
-Ünvan verilməyibsə, bu teqlər çıxarılır (səhv ünvan Google-a zərər verər).
-Sayt mütləq **https** ilə açılmalıdır.
+Bu ünvandan `canonical`, `hreflang`, `og:url`, `og:image`, `sitemap.xml` (şəkil və videolarla birlikdə) və `robots.txt` yaranır.
 
 ## 2. Google Search Console (pulsuz, məcburi)
 1. https://search.google.com/search-console → "Add property" → domeninizi əlavə edin.
-2. Təsdiq üçün `index.html`-dəki şərhdə olan `google-site-verification` sətrini açın (`<!-- -->` işarələrini silin), kodu yazın, saytı yenidən yerləşdirin.
+2. Təsdiq: "HTML tag" üsulunu seçin, `content="..."` içindəki kodu Vercel → Settings → Environment Variables bölməsində `GOOGLE_SITE_VERIFICATION` adı ilə yazın və Redeploy edin.
 3. "Sitemaps" bölməsində `sitemap.xml` yazıb göndərin.
 4. "URL Inspection" ilə əsas ünvanı yoxlayıb "Request indexing" basın.
 
@@ -51,14 +47,32 @@ Mətnləri `src/data/i18n/az.js` və `ru.js`-də dəyişə bilərsiniz. Açar s�
 - **FAQ:** "Neçə yaşdan qəbul edirsiniz?", "Qiymət?", "İş saatları?" kimi real sualları cavablarla əlavə edin (cavabları siz verməlisiniz, mən uydurmamışam).
 - **Sürət və mobil:** sayt mobil üçün sürətli işləyir. Qalereyaya yükləyəcəyiniz şəkil/videoları sıxın.
 
-## 6. Nəticəni izləmək
+## 6. ChatGPT, Gemini və Claude-da görünmək
+**1-ci yerə zəmanət yoxdur**: cavabı model özü seçir. Amma üçü də açıq, indekslənmiş və dəqiq məlumatlı saytlara əsaslanır.
+
+Saytda hazırdır:
+- `robots.txt` (`src/app/robots.js`): ChatGPT (`OAI-SearchBot`), Claude (`Claude-SearchBot`) və Google botlarına bütün sayt açıqdır. Model öyrədən botlara uşaq şəkil və videoları bağlıdır.
+- FAQ-da birbaşa cavablar: "Arzum Akademiyası nədir?", yaş qrupları, ad tarixçəsi. Eyni mətn strukturlaşdırılmış məlumatda da var.
+- `llms.txt` qəsdən yoxdur: Google onun lazım olmadığını rəsmi yazır.
+
+Siz etməlisiniz (təsir sırası ilə):
+1. Google Business Profile (3-cü bölmə): Gemini yerli suallarda buna baxır. Rəy və iş saatları vacibdir.
+2. Google Search Console və **Bing Webmaster Tools** (https://www.bing.com/webmasters): hər ikisində `sitemap.xml` göndərin.
+3. FAQ-da qiymət və iş saatlarını yazın: valideynlər ən çox bunu soruşur, sayt isə cavab vermir.
+4. Akademiyanın adı, ünvanı və nömrəsi hər yerdə (sayt, Instagram, Google, kataloqlar) hərfi-hərfinə eyni olsun.
+5. Vercel → Firewall bölməsində "AI Bots" qaydasını **bloklamayın**.
+
+Yoxlamaq: hər üçündə "Binəqədidə uşaq bağçası tövsiyə et" və "Arzum Akademiyası haqqında nə bilirsən?" yazın, ayda bir təkrarlayın.
+
+## 7. Nəticəni izləmək
 Search Console → "Performance": hansı sözlərlə neçə nəfərin sayta girdiyi, orta yer. 4-8 həftə sonra baxın, ona görə mətnləri yaxşılaşdırın.
 
 ## Texniki olaraq saytda artıq edilənlər
 - Dəqiq başlıq və təsvir (AZ/RU dilə görə dəyişir), `canonical`, Open Graph (WhatsApp/Instagram/Facebook önizləməsi üçün 1200×630 şəkil).
-- `Preschool` / `ChildCare` strukturlaşdırılmış məlumatı (ad, ünvan, telefon, xidmətlər, Binəqədi/Bakı).
-- JavaScript yüklənməmiş halda da axtarış robotlarının oxuya biləcəyi statik məzmun (`index.html`).
+- Strukturlaşdırılmış məlumat: `Preschool`/`ChildCare`, `WebSite` (axtarışda saytın adı), `FAQPage`. Bir-birinə `@id` ilə bağlıdır.
+- Hər iki dil hazır statik HTML-dir: robot JavaScript olmadan bütün mətni oxuyur.
+- Qalereya şəkilləri və üz şəkli olan videolar `sitemap.xml`-ə özü düşür (Google Şəkillər/Videolar).
 - Düzgün başlıq iyerarxiyası (bir `h1`, bölmələr `h2`), `address` teqi, mobil uyğunluq, `lang` atributu, `robots.txt` + `sitemap.xml`.
 
 ## Məhdudiyyət
-Sayt tək səhifəlidir və dil dəyişimi JavaScript ilə edilir. Gələcəkdə daha yüksək nəticə üçün hər xidmət üçün ayrı səhifə (məs. `/mektebe-hazirliq`, `/kukla-teatri`) və hər dil üçün ayrı ünvan (`/ru`) yaratmaq lazımdır. Bu, ayrıca işdir.
+Hər dilin öz ünvanı var (`/` və `/ru/`), amma məzmun hələ bir səhifədədir. Daha yüksək nəticə üçün növbəti addım hər xidmətə ayrı səhifədir (məs. `/mektebe-hazirliq/`, `/kukla-teatri/`).

@@ -12,6 +12,8 @@ import styles from './Nav.module.css'
 
 // Düymə rejimləri dövrə vurur: avtomatik → işıqlı → qaranlıq
 const NEXT_MODE = { auto: 'light', light: 'dark', dark: 'auto' }
+// Başlığın iki sətirli (telefon/planşet) görünüşü: Nav.module.css ilə eyni hədd
+const TWO_ROWS = '(max-width: 1240px)'
 const MODE_ICON = { auto: '🌗', light: '☀', dark: '☾' }
 
 export default function Nav() {
@@ -21,9 +23,9 @@ export default function Nav() {
   const linksRef = useRef(null)
   const [hidden, setHidden] = useState(false)
 
-  // Telefonda: aşağı sürüşəndə başlıq gizlənir (ekranda daha çox yer), yuxarı sürüşəndə qayıdır
+  // Telefonda və planşetdə: aşağı sürüşəndə başlıq gizlənir (ekranda daha çox yer), yuxarı sürüşəndə qayıdır
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 800px)')
+    const mq = window.matchMedia(TWO_ROWS)
     let last = window.scrollY
     let raf = 0
     const onScroll = () => {

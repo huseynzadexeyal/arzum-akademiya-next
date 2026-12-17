@@ -11,8 +11,9 @@ Sekil ve videolari uygun qovluga atin (kodu deyismek lazim deyil):
   payiz/       Payiz bayrami
   zefer/       Zefer Gunu (8 Noyabr)
   ad-gunleri/  Ad gunleri
-  kukla/       Kukla teatri
+  dersler/     Mesgeleler
 
 Sekil: .jpg .png .webp    Video: .mp4 .webm
 Fayllar adina gore siralanir: 1.jpg, 2.jpg, 3.mp4 ...
-Ilk sekil albomun qapagi olur. Boyuk videolari evvelceden sixin (tovsiye: 20 MB-dan az).
+Ilk sekil albomun qapagi olur. Sekli kiciltmek lazim deyil (avtomatikdir). Video 20 MB-dan az olsun.
+Videonun uz sekli: 3.mp4 ucun 3.poster.jpg

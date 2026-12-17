@@ -3,6 +3,10 @@ dist
 .next
 out
 next-env.d.ts
+
+# Build zamanı avtomatik yaranan qalereya WebP-ləri (scripts/images.mjs)
+public/gallery/_opt
+
 .DS_Store
 *.local
 *.log
