@@ -8,8 +8,17 @@
 .placeholder {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   width: 100%; height: 100%; min-height: 240px; border: 0;
-  background: #b9e6f5; color: var(--navy); font: 700 1.1rem var(--display); cursor: pointer;
+  background: #b9e6f5; color: var(--navy); font: 700 1.1rem var(--display); cursor: pointer; text-decoration: none;
 }
+/* Telefondakı Waze linki: sadə küçə xəritəsi fonu */
+a.placeholder {
+  background:
+    linear-gradient(118deg, transparent 46%, #fff 46% 51%, transparent 51%),
+    linear-gradient(28deg, transparent 60%, #fff 60% 64%, transparent 64%),
+    linear-gradient(28deg, transparent 24%, #ffffffb0 24% 26%, transparent 26%),
+    #b9e6f5;
+}
+a.placeholder:active { opacity: 0.85; }
 .placeholder span { font-size: 2.6rem; }
 
 @media (max-width: 800px) { .map { aspect-ratio: 4 / 3; border-radius: 20px; } }

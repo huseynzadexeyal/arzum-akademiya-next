@@ -51,7 +51,7 @@ const az = {
     ['Akademiya niyə Şəhid Vüsal Məmmədovun adını daşıyır?', 'Vüsal Məmmədov 1997-ci ildə Bakıda doğulub, Vətən müharibəsində iştirak edib və 2020-ci il oktyabrın 12-də Füzuli uğrunda döyüşlərdə şəhid olub. Akademiya onun xatirəsini yaşadır.'],
     ['Kukla teatrı nədir?', 'Akademiyada uşaqlar üçün kukla teatrı fəaliyyət göstərir. "Teatr" bölməsində Cırtdan və digər tamaşalarımızın videolarına baxa bilərsiniz.'],
   ],
-  findH: 'Bizi Binəqədidə tapın', findText: 'Arzum Akademiyası Binəqədi rayonunda yerləşən Şəhid Vüsal Məmmədov adına bağça və uşaq inkişaf mərkəzidir. Binəqədidə bağça axtaran valideynlər üçün məktəbə hazırlıq, rəsm, rəqs, kiçik aşpazlar və kukla teatrı fəaliyyət göstərir.', addr: 'Binəqədi rayonu, G. Ramazanov küçəsi', route: 'Yol tap', center: 'Arzum Akademiya Təlim Mərkəzi',
+  findH: 'Bizi Binəqədidə tapın', findText: 'Arzum Akademiyası Binəqədi rayonunda yerləşən Şəhid Vüsal Məmmədov adına bağça və uşaq inkişaf mərkəzidir. Binəqədidə bağça axtaran valideynlər üçün məktəbə hazırlıq, rəsm, rəqs, kiçik aşpazlar və kukla teatrı fəaliyyət göstərir.', addr: 'Binəqədi rayonu, G. Ramazanov küçəsi', route: 'Yol tap', waze: 'Waze ilə yol tap', gmaps: 'Google Maps ilə yol tap', center: 'Arzum Akademiya Təlim Mərkəzi',
 }
 
 export default az
