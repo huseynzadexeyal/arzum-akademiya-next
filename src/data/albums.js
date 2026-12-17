@@ -14,8 +14,5 @@ export const ALBUMS = [
   { slug: 'aspazlar', emoji: '👩‍🍳' },
   { slug: 'reqs', emoji: '💃' },
   { slug: 'oyunlar', emoji: '⚽' },
-  { slug: 'aciq-hava', emoji: '🌳' },
-  { slug: 'qonaqlar', emoji: '🐻' },
   { slug: 'bayraq', emoji: '🇦🇿' },
-  { slug: 'bagca', emoji: '🏡' },
 ]

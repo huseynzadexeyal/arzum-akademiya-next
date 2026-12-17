@@ -15,10 +15,7 @@ Sekil ve videolari uygun qovluga atin (kodu deyismek lazim deyil):
   aspazlar/    Kicik aspazlar
   reqs/        Reqs ve sehne
   oyunlar/     Oyunlar ve yarislar
-  aciq-hava/   Aciq havada (park, heyet)
-  qonaqlar/    Nagil qonaqlari
   bayraq/      Bayragimiz
-  bagca/       Bagca heyati
 
 Sekil: .jpg .png .webp    Video: .mp4 .webm
 Fayllar adina gore siralanir: 1.jpg, 2.jpg, 3.mp4 ...

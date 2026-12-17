@@ -22,13 +22,15 @@ if (existsSync('src/app/[[...locale]]/page.jsx')) {
   }
 }
 
-// 2) Yeri dəyişdirilmiş videoların köhnə nüsxələri (kukla → səhnə, qurban → ramazan).
+// 2) Yeri dəyişdirilmiş videoların köhnə nüsxələri (kukla → səhnə, qurban → ramazan, bağça → oyunlar və dərslər).
 // Yalnız yeni yerdəki faylın eynisidirsə silinir: sonradan həmin ada qoyulan başqa videoya toxunulmur.
 const MOVED = [
   ['public/gallery/kukla/1', 'public/videos/mavi-qus.mp4'],
   ['public/gallery/kukla/2', 'public/videos/kukla-xanim.mp4'],
   ['public/gallery/kukla/3', 'public/videos/kuklalarla-gorus.mp4'],
   ['public/gallery/qurban/1', 'public/gallery/ramazan/1.mp4'],
+  ['public/gallery/bagca/5', 'public/gallery/oyunlar/14.mp4'],
+  ['public/gallery/bagca/6', 'public/gallery/dersler/13.mp4'],
 ]
 const TAIL = 1048576 // son 1 MB (faylın başlığında hər nüsxə üçün fərqli texniki nömrə ola bilər)
 
@@ -48,7 +50,26 @@ for (const [old, moved] of MOVED) {
   rmSync(`${old}.poster.jpg`, { force: true })
   console.log(`clean: ${video} silindi (yeni yeri: ${moved})`)
 }
+// 3) Başqa alboma birləşdirilmiş albomlar (açıq hava → 1 iyun, nağıl qonaqları → ad günləri).
+// Fayl yalnız yeni albomda tam eyni nüsxəsi varsa silinir; nüsxəsi olmayan fayla toxunulmur.
+const GALLERY = 'public/gallery'
+const MERGED = [['aciq-hava', 'iyun-1'], ['qonaqlar', 'ad-gunleri']]
+for (const [from, to] of MERGED) {
+  const [src, dst] = [`${GALLERY}/${from}`, `${GALLERY}/${to}`]
+  if (!existsSync(src) || !existsSync(dst)) continue
+  const copies = readdirSync(dst).map((f) => `${dst}/${f}`).filter((f) => statSync(f).isFile())
+  for (const f of readdirSync(src)) {
+    const old = `${src}/${f}`
+    if (f === '.gitkeep' || !statSync(old).isFile()) continue
+    if (copies.some((c) => same(old, c))) rmSync(old)
+    else console.warn(`clean: ${old} saxlanıldı (${to} albomunda nüsxəsi yoxdur)`)
+  }
+}
+
 // Saytdan çıxarılmış albomların boş qovluqları (içində başqa fayl varsa, toxunulmur)
-for (const dir of ['public/gallery/qurban', 'public/gallery/kukla']) {
+for (const album of ['qurban', 'kukla', 'bagca', ...MERGED.map(([from]) => from)]) {
+  const dir = `${GALLERY}/${album}`
   if (existsSync(dir) && readdirSync(dir).every((f) => f === '.gitkeep')) rmSync(dir, { recursive: true })
+  // Avtomatik yaranmış WebP-lər: orijinal qovluq artıq yoxdursa, onlar da lazım deyil
+  if (!existsSync(dir)) rmSync(`${GALLERY}/_opt/${album}`, { recursive: true, force: true })
 }
