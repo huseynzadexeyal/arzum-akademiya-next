@@ -1,6 +1,6 @@
 // Hər dil səhifəsi üçün meta məlumat (title, description, hreflang, sosial önizləmə) və JSON-LD.
 import { getDictionary } from '@/i18n/getDictionary'
-import { contact } from '@/data/contact'
+import { contact, place } from '@/data/contact'
 import { SITE, PATHS } from '@/lib/site'
 
 const OG_LOCALE = { az: 'az_AZ', ru: 'ru_RU' }
@@ -59,6 +59,8 @@ export function jsonLd(lang) {
   const page = `${SITE}${PATHS[lang]}`
   const id = (base, name) => (SITE ? `${base}#${name}` : `#${name}`)
 
+  const [lat, lng] = contact.coords.split(',').map(Number)
+
   const school = {
     '@type': ['Preschool', 'ChildCare'],
     '@id': id(home, 'akademiya'),
@@ -73,7 +75,8 @@ export function jsonLd(lang) {
       addressRegion: 'Bakı',
       addressCountry: 'AZ',
     },
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.mapQuery)}`,
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${place}`,
+    ...(contact.coords && { geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng } }),
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Binəqədi rayonu' },
       { '@type': 'City', name: 'Bakı' },

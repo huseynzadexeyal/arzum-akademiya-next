@@ -12,8 +12,8 @@ if (!process.env.NEXT_PUBLIC_SITE_URL && !process.env.VERCEL_PROJECT_PRODUCTION_
   warn('NEXT_PUBLIC_SITE_URL boşdur: canonical, hreflang, sitemap.xml və sosial önizləmə yaranmır (Vercel-də avtomatikdir; başqa hostinqdə .env.production yaradın).')
 if (/name: ''/.test(read('src/data/staff.js')))
   warn("src/data/staff.js: kollektivdə boş ad (name: '') var.")
-if (read('src/data/contact.js').includes('// TODO: dəqiq ünvanla əvəz edin'))
-  warn('src/data/contact.js: mapQuery dəqiq ünvanla əvəz olunmayıb (xəritə və yol göstərişi buna baxır).')
+if (read('src/data/contact.js').includes("coords: ''"))
+  warn('src/data/contact.js: coords boşdur (xəritə və yol göstərişi dəqiq binanı tapmır).')
 
 let media = 0
 const albums = existsSync(GALLERY) ? readdirSync(GALLERY, { withFileTypes: true }) : []

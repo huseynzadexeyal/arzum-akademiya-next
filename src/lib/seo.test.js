@@ -48,6 +48,7 @@ describe('jsonLd', () => {
     const [school, website, page] = data['@graph']
     expect(school.url).toBe('https://a.az/')
     expect(school.telephone).toMatch(/^\+994/)
+    expect(school.geo).toMatchObject({ latitude: 40.469826, longitude: 49.829708 })
     expect(website.publisher['@id']).toBe(school['@id'])
     expect(page.about['@id']).toBe(school['@id'])
   })
